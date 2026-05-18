@@ -1,0 +1,86 @@
+<div class="container">
+  <h1>Cuestionario con Avatar</h1>
+
+  <div class="forms">
+    <form [formGroup]="userForm" class="card">
+      <h2>Datos de usuario</h2>
+
+      <label>
+        Nombre
+        <input formControlName="nombre" type="text" />
+      </label>
+
+      <label>
+        Edad
+        <input formControlName="edad" type="number" />
+      </label>
+
+      <label>
+        Sexo
+        <select formControlName="sexo">
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+          <option value="O">Otro</option>
+        </select>
+      </label>
+    </form>
+
+    <form [formGroup]="quizForm" class="card">
+      <h2>Cuestionario</h2>
+
+      <div formArrayName="questions">
+        <div *ngFor="let qGroup of questions.controls; let i = index" [formGroupName]="i">
+          <label>
+            Pregunta {{ i + 1 }}
+            <input formControlName="text" type="text" />
+          </label>
+
+          <label>
+            Interpretación de esta pregunta
+            <input formControlName="interpretation" type="text" />
+          </label>
+
+          <button type="button" (click)="removeQuestion(i)" *ngIf="questions.length > 1">
+            Eliminar
+          </button>
+        </div>
+      </div>
+
+      <button type="button" (click)="addQuestion()">Añadir pregunta</button>
+
+    </form>
+  </div>
+
+  <div class="avatar-section card">
+    <h2>Avatar</h2>
+
+    <button
+      [disabled]="!canStart || !!room"
+      (click)="onStart()">
+      {{ isConnecting ? 'Conectando...' : 'Comenzar' }}
+    </button>
+
+    <button
+      type="button"
+      [disabled]="!room"
+      (click)="onStop()">
+      Desconectar
+    </button>
+
+    <div class="video-wrapper" *ngIf="sessionData">
+      <video #videoEl autoplay playsinline></video>
+    </div>
+  </div>
+
+
+  <div class="card" *ngIf="debugRaw">
+    <h2>Debug sesión (mock)</h2>
+    <pre>{{ debugRaw | json }}</pre>
+  </div>
+
+  <div class="card" *ngIf="resultadoSimulado">
+    <h2>Resultados del cuestionario (simulado)</h2>
+    <pre>{{ resultadoSimulado }}</pre>
+  </div>
+  
+</div>
